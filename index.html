@@ -52,9 +52,37 @@
                         <i class="uil uil-images"></i> Galería
                     </a>
 
-                    <a href="#noticias">
-                        <i class="uil uil-images"></i> Noticias
-                    </a>
+
+                    <!-- NOTICIAS -->
+                    <div class="dropdown">
+
+                        <a href="#noticias" class="dropdown-toggle" id="noticiasToggle" aria-expanded="false"
+                            aria-controls="listaNoticias">
+
+                            <i class="uil uil-images"></i>
+                            Noticias
+                            <i class="uil uil-angle-down dropdown-arrow"></i>
+
+                        </a>
+
+                        <div class="dropdown-content" id="listaNoticias">
+
+                            <a href="ventanas/lista_noticias.html">
+                                Lista de Noticias
+                            </a>
+
+                            <a href="ventanas/contenido_audiovisual.html">
+                                Contenido Audiovisual
+                            </a>
+
+                            <a href="ventanas/magazin.html">
+                                Magazín Santa Rosa al Aire
+                            </a>
+
+                        </div>
+
+                    </div>
+
 
                     <!-- DOCUMENTOS ESAL -->
                     <div class="dropdown">
@@ -217,9 +245,9 @@
                     tincidunt tincidunt, neque lorem facilisis justo.
                 </p>
 
-                <br>
-
-                <p> Conoce más en: <a href="https://esmeraldassantarosa.com" target="_blank" rel="noopener noreferrer" style="color: #00BE36; text-decoration: none;"><strong>www.esmeraldassantarosa.com</strong></a> </p>
+                <p> Conoce más en: <a href="https://esmeraldassantarosa.com" target="_blank" rel="noopener noreferrer"
+                        style="color: #00BE36; text-decoration: none;"><strong>www.esmeraldassantarosa.com</strong></a>
+                </p>
 
 
             </article>
@@ -231,12 +259,27 @@
 
     <section class="estadisticas">
 
+        <!-- Visitas -->
+        <div class="estadistica-item">
+
+            <img src="images/visitas.png" alt="Visitas al sitio web" class="estadistica-icono">
+
+            <h3>Visitantes</h3>
+
+            <div class="estadistica-linea"></div>
+
+            <p id="contadorVisitas" class="estadistica-numero">
+                0
+            </p>
+
+        </div>
+
         <!-- Beneficiarios -->
         <div class="estadistica-item">
 
             <img src="images/beneficiarios.png" alt="Número de beneficiarios" class="estadistica-icono">
 
-            <h3>Número<br>Beneficiarios</h3>
+            <h3>Beneficiarios</h3>
 
             <div class="estadistica-linea"></div>
 
@@ -252,27 +295,11 @@
 
             <img src="images/municipios.png" alt="Municipios beneficiados" class="estadistica-icono">
 
-            <h3>Municipios<br>Beneficiados</h3>
+            <h3>Municipios<br>impactados</h3>
 
             <div class="estadistica-linea"></div>
 
             <p id="municipiosBeneficiados" class="estadistica-numero">
-                0
-            </p>
-
-        </div>
-
-
-        <!-- Visitas -->
-        <div class="estadistica-item">
-
-            <img src="images/visitas.png" alt="Visitas al sitio web" class="estadistica-icono">
-
-            <h3>Visitas</h3>
-
-            <div class="estadistica-linea"></div>
-
-            <p id="contadorVisitas" class="estadistica-numero">
                 0
             </p>
 
@@ -404,7 +431,8 @@
             <h2>Aliados Estratégicos</h2>
 
             <p>
-                Articulamos esfuerzos con instituciones, organizaciones y aliados que comparten el propósito de generar oportunidades, fortalecer las comunidades y contribuir al bienestar del territorio.
+                Articulamos esfuerzos con instituciones, organizaciones y aliados que comparten el propósito de generar
+                oportunidades, fortalecer las comunidades y contribuir al bienestar del territorio.
             </p>
 
         </div>

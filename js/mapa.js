@@ -235,21 +235,6 @@ async function cargarSedes() {
                                         ${datos.NombreSitio || municipio}
                                     </h3>
 
-                                    <p>
-                                        <strong>📍 Dirección:</strong>
-                                        ${datos.DireccionSitio || "No disponible"}
-                                    </p>
-
-                                    <p>
-                                        <strong>📞 Teléfono:</strong>
-                                        ${datos.TelefonoSitio || "No disponible"}
-                                    </p>
-
-                                    <p>
-                                        <strong>🧧 Correo:</strong>
-                                        ${datos.CorreoMapa || "No disponible"}
-                                    </p>
-
                                 </div>
 
                             </div>

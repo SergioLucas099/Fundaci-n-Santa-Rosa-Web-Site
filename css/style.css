@@ -430,7 +430,7 @@ header.sticky~.media-icons a:hover {
     font-weight: 700;
     text-transform: uppercase;
     overflow-wrap: break-word;
-    margin-bottom: 20px;
+    margin-top: 100px;
 
     transform: translateY(-50px);
     opacity: 0;
@@ -1065,7 +1065,7 @@ header.sticky~.media-icons a:hover {
 
 .lineas-estrategicas {
     width: 100%;
-    max-width: 1150px;
+    max-width: 1300px;
 
     margin: 0 auto;
 
@@ -1385,7 +1385,7 @@ header.sticky~.media-icons a:hover {
 .patrocinadores {
     width: 100%;
 
-    max-width: 1150px;
+    max-width: 1300px;
 
     margin: 0 auto;
 
@@ -1618,7 +1618,7 @@ header.sticky~.media-icons a:hover {
 
 .nuestros-aliados {
     width: 100%;
-    max-width: 1150px;
+    max-width: 1300px;
 
     margin: 0 auto;
 
@@ -1964,14 +1964,6 @@ header.sticky~.media-icons a:hover {
    ENCABEZADO PRINCIPAL
    ========================================= */
 
-.galeria-encabezado {
-    width: 100%;
-
-    text-align: center;
-
-    margin-bottom: 45px;
-}
-
 
 .galeria-encabezado h2 {
     margin: 0;
@@ -1994,7 +1986,7 @@ header.sticky~.media-icons a:hover {
 .noticias {
     width: 100%;
 
-    max-width: 1100px;
+    max-width: 1300px;
 
     margin: 0 auto;
 
@@ -2499,7 +2491,7 @@ header.sticky~.media-icons a:hover {
 
 .galeria-encabezado {
     width: 100%;
-    max-width: 1050px;
+    max-width: 1300px;
     margin: 0 auto;
     text-align: center;
 }
