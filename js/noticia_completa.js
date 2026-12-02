@@ -136,7 +136,8 @@ function mostrarNoticia(noticia) {
             <img
                 src="${noticia.Portada}"
                 alt="${noticia.Encabezado || "Noticia"}"
-                class="noticia-portada-imagen">
+                class="noticia-portada-imagen"
+                style="width: 50%; height: auto; object-fit: cover; justify-content: center; margin: 0 auto; display: block;">
         `;
 
     }
