@@ -1112,6 +1112,25 @@ header.sticky~.media-icons a:hover {
     color: #0b315c;
 }
 
+.mapa-encabezado p {
+    width: 100%;
+    max-width: 1250px;
+
+    margin: 0;
+
+    font-family: var(--font-principal);
+    font-size: 17px;
+    line-height: 1.8;
+
+    font-weight: 300;
+
+    color: #777777;
+
+    text-align: left;
+
+    box-sizing: border-box;
+}
+
 
 
 /* =========================================
