@@ -1,3 +1,4 @@
+
 import { database } from "./firebase.js";
 
 import {
@@ -6,129 +7,198 @@ import {
 } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-database.js";
 
 
+// ============================================
+// ELEMENTOS DEL DOM
+// ============================================
+
 const contenedorNoticias = document.getElementById("noticiasFirebase");
 
+const menuActualidad = document.getElementById("actualidadMenu");
 
-const noticiasRef = ref(database, "Noticias");
-
-
-onValue(noticiasRef, (snapshot) => {
-
-    console.log("Noticias obtenidas desde Firebase:");
-
-    const datos = snapshot.val();
-
-    console.log(datos);
+const btnTodasNoticias = document.getElementById("btnTodasNoticias");
 
 
-    // Verificar si existen noticias
-    if (!datos) {
+// ============================================
+// CONFIGURACIÓN INICIAL
+// ============================================
 
-        console.log("No hay noticias disponibles.");
+let cancelarLectura = null;
 
-        return;
+
+// ============================================
+// CARGAR PUBLICACIONES DESDE FIREBASE
+// ============================================
+
+function cargarPublicaciones(nombreRama, paginaLista) {
+
+    // Cancelar la lectura anterior
+    if (cancelarLectura) {
+
+        cancelarLectura();
+
+        cancelarLectura = null;
+
     }
 
+    // Actualizar enlace de publicaciones completas
+    btnTodasNoticias.href = `ventanas/${paginaLista}`;
 
-    // Convertir las noticias en un arreglo
-    const noticias = Object.values(datos);
-
-
-    console.log("Cantidad de noticias:", noticias.length);
-
-
-    // Ordenar de la más reciente a la más antigua
-    noticias.sort((a, b) => {
-
-        return convertirFecha(b.Fecha) - convertirFecha(a.Fecha);
-
-    });
-
-
-    console.log("Noticias ordenadas:", noticias);
-
-
-    // Tomar únicamente las 4 más recientes
-    const noticiasRecientes = noticias.slice(0, 4);
-
-
-    console.log("4 noticias más recientes:", noticiasRecientes);
-
-
-    // Limpiar el contenedor
+    // Limpiar contenido anterior
     contenedorNoticias.innerHTML = "";
 
+    const publicacionesRef = ref(database, nombreRama);
 
-    // Crear las tarjetas
-    noticiasRecientes.forEach((noticia) => {
+    cancelarLectura = onValue(publicacionesRef, (snapshot) => {
 
-        crearTarjetaNoticia(noticia);
+        const datos = snapshot.val();
+
+        console.log(`Publicaciones obtenidas de ${nombreRama}:`, datos);
+
+        // Verificar si existen publicaciones
+        if (!datos) {
+
+            contenedorNoticias.innerHTML = `
+                <p class="sin-noticias">
+                    No hay publicaciones disponibles por el momento.
+                </p>
+            `;
+
+            return;
+
+        }
+
+        // Convertir los registros en un arreglo
+        const publicaciones = Object.entries(datos).map(([clave, valor]) => ({
+            ...valor,
+            Id: valor.Id || clave
+        }));
+
+        // Ordenar de la más reciente a la más antigua
+        publicaciones.sort((a, b) => {
+
+            return convertirFecha(b.Fecha) - convertirFecha(a.Fecha);
+
+        });
+
+        // Obtener las cuatro publicaciones más recientes
+        const publicacionesRecientes = publicaciones.slice(0, 4);
+
+        // Limpiar contenedor
+        contenedorNoticias.innerHTML = "";
+
+        // Crear tarjetas
+        publicacionesRecientes.forEach((publicacion) => {
+
+            crearTarjetaNoticia(publicacion, nombreRama);
+
+        });
+
+    }, (error) => {
+
+        console.error("Error al obtener publicaciones:", error);
+
+        contenedorNoticias.innerHTML = `
+            <p class="sin-noticias">
+                No fue posible cargar las publicaciones.
+            </p>
+        `;
 
     });
 
-});
+}
 
 
-function crearTarjetaNoticia(noticia) {
+// ============================================
+// CREAR TARJETA DE PUBLICACIÓN
+// ============================================
+
+
+function crearTarjetaNoticia(publicacion, nombreRama) {
 
     const tarjeta = document.createElement("article");
 
     tarjeta.classList.add("noticia-card");
 
+    // Imagen de portada
+    const imagen = document.createElement("img");
 
-    tarjeta.innerHTML = `
+    imagen.src = publicacion.Portada || "";
 
-        <img
-            src="${noticia.Portada}"
-            alt="${noticia.Encabezado || "Noticia"}"
-            class="noticia-portada"
-        >
+    imagen.alt = publicacion.Encabezado || "Publicación";
 
-
-        <div class="noticia-contenido">
-
-            <h3 class="noticia-encabezado">
-
-                ${noticia.Encabezado || "Sin título"}
-
-            </h3>
+    imagen.classList.add("noticia-portada");
 
 
-            <div class="noticia-fecha">
+    // Contenedor del contenido
+    const contenido = document.createElement("div");
 
-                ${noticia.Fecha || ""}
-
-            </div>
+    contenido.classList.add("noticia-contenido");
 
 
-            <a
-                href="#"
-                class="noticia-leer-mas"
-                data-id="${noticia.Id}"
-            >
+    // Encabezado
+    const encabezado = document.createElement("h3");
 
-                Leer más
+    encabezado.classList.add("noticia-encabezado");
 
-                <span>→</span>
+    encabezado.textContent = publicacion.Encabezado || "Sin título";
 
-            </a>
 
-        </div>
+    // Fecha de publicación
+    const fecha = document.createElement("div");
 
-    `;
+    fecha.classList.add("noticia-fecha");
 
+    fecha.textContent = publicacion.Fecha || "";
+
+
+    // Enunciado
+    const enunciado = document.createElement("p");
+
+    enunciado.classList.add("noticia-enunciado");
+
+    enunciado.textContent = publicacion.Enunciado || "";
+
+
+    // Enlace para leer más
+    const enlace = document.createElement("a");
+
+    enlace.href = "#";
+
+    enlace.classList.add("noticia-leer-mas");
+
+    enlace.dataset.id = publicacion.Id;
+
+    enlace.dataset.seccion = nombreRama;
+
+    enlace.textContent = "Leer más →";
+
+
+    // Construir tarjeta
+    contenido.appendChild(encabezado);
+
+    contenido.appendChild(fecha);
+
+    contenido.appendChild(enunciado);
+
+    contenido.appendChild(enlace);
+
+    tarjeta.appendChild(imagen);
+
+    tarjeta.appendChild(contenido);
 
     contenedorNoticias.appendChild(tarjeta);
 
 }
 
 
+
+// ============================================
+// CONVERTIR FECHA
+// ============================================
+
 function convertirFecha(fechaTexto) {
 
-    if (!fechaTexto) {
-        return 0;
-    }
-
+    if (!fechaTexto) return 0;
 
     try {
 
@@ -140,9 +210,7 @@ function convertirFecha(fechaTexto) {
 
         const periodo = partes[2].toLowerCase();
 
-
         const [dia, mes, anio] = fecha.split("/");
-
 
         let [horas, minutos] = hora.split(":");
 
@@ -150,22 +218,19 @@ function convertirFecha(fechaTexto) {
 
         minutos = parseInt(minutos);
 
-
-        // Convertir PM a formato de 24 horas
+        // Convertir PM
         if (periodo.includes("p") && horas !== 12) {
 
             horas += 12;
 
         }
 
-
-        // Convertir 12 AM a 00
+        // Convertir 12 AM
         if (periodo.includes("a") && horas === 12) {
 
             horas = 0;
 
         }
-
 
         return new Date(
             parseInt(anio),
@@ -175,42 +240,120 @@ function convertirFecha(fechaTexto) {
             minutos
         ).getTime();
 
-
     } catch (error) {
 
-        console.error(
-            "Error al convertir la fecha:",
-            fechaTexto
-        );
+        console.error("Error al convertir fecha:", fechaTexto);
 
         return 0;
+
     }
 
 }
+
+
+// ============================================
+// CAMBIAR ENTRE SECCIONES
+// ============================================
+
+menuActualidad.addEventListener("click", (event) => {
+
+    const boton = event.target.closest(".actualidad-tab");
+
+    if (!boton) return;
+
+    // Quitar selección anterior
+    document.querySelectorAll(".actualidad-tab").forEach((tab) => {
+
+        tab.classList.remove("activo");
+
+    });
+
+    // Activar opción seleccionada
+    boton.classList.add("activo");
+
+    // Obtener información de la sección
+    const nombreRama = boton.dataset.seccion;
+
+    const paginaLista = boton.dataset.lista;
+
+    // Cambiar publicaciones
+    cargarPublicaciones(nombreRama, paginaLista);
+
+});
+
+
+// ============================================
+// ABRIR PUBLICACIÓN COMPLETA
+// ============================================
+
 
 contenedorNoticias.addEventListener("click", (event) => {
 
     const enlace = event.target.closest(".noticia-leer-mas");
 
-    if (!enlace) { 
-        return; 
-    }
+    if (!enlace) return;
 
     event.preventDefault();
 
-    const idNoticia = enlace.dataset.id;
+    const idPublicacion = enlace.dataset.id;
 
-    if (!idNoticia) {
+    const seccion = enlace.dataset.seccion;
 
-        console.error("No se encontró el Id de la noticia.");
+    if (!idPublicacion) {
+
+        console.error("No se encontró el ID de la publicación.");
 
         return;
 
     }
 
-    console.log("Noticia seleccionada:", idNoticia);
+    // Determinar la página correspondiente
+    let paginaDestino;
 
+    switch (seccion) {
+
+        case "Noticias":
+
+            paginaDestino = "noticia_completa.html";
+
+            break;
+
+        case "AudioVisual":
+
+            paginaDestino = "audiovisual_completa.html";
+
+            break;
+
+        case "Magazin":
+
+            paginaDestino = "magazin_completa.html";
+
+            break;
+
+        case "Podcast":
+
+            paginaDestino = "podcast_completa.html";
+
+            break;
+
+        default:
+
+            console.error("Sección desconocida:", seccion);
+
+            return;
+
+    }
+
+    // Abrir publicación completa
     window.location.href =
-    `ventanas/noticia_completa.html?id=${encodeURIComponent(idNoticia)}`;
+        `ventanas/${paginaDestino}?id=${encodeURIComponent(idPublicacion)}`;
 
 });
+
+
+
+// ============================================
+// CARGA INICIAL: NOTICIAS
+// ============================================
+
+cargarPublicaciones("Noticias", "lista_noticias.html");

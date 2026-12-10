@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Podcast</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <link rel="stylesheet" href="../css/noticias_completa.css">
+
+    <link rel="stylesheet" href="../css/lista_noticias.css">
+
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+
+</head>
+
+
+<body>
+
+    <header class="header-ventanas">
+
+        <div class="nav-bar-ventanas">
+
+            <a href="../index.html" class="logo-ventanas">
+                <img src="../images/logo.png" alt="Fundación Santa Rosa">
+            </a>
+
+        </div>
+
+    </header>
+
+    <section class="noticias-hero">
+
+
+        <div class="noticias-hero-imagen">
+
+        </div>
+
+
+        <div class="noticias-hero-overlay">
+
+        </div>
+
+
+        <div class="noticias-hero-contenido">
+
+            <span>
+                FUNDACIÓN SANTA ROSA
+            </span>
+
+
+            <h1>
+                Podcast
+            </h1>
+
+        </div>
+
+
+        <div class="noticias-hero-curva">
+
+        </div>
+
+
+    </section>
+
+
+    <main class="lista-noticias">
+
+        <div class="lista-noticias-contenedor">
+
+
+
+            <div id="todasLasNoticias" class="lista-noticias-grid">
+
+                <!-- Los podcasts serán cargados
+                     desde Firebase -->
+
+            </div>
+
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+
+        <div class="footer-contenido">
+
+            <!-- IDENTIDAD INSTITUCIONAL -->
+            <div class="footer-columna footer-identidad">
+
+                <img src="../images/logo.png" alt="Fundación Santa Rosa" class="footer-logo">
+
+            </div>
+
+
+            <!-- INFORMACIÓN DE CONTACTO -->
+            <div class="footer-columna footer-contacto">
+
+                <h3>Contáctanos</h3>
+
+                <div class="footer-contacto-item">
+
+                    <i class="uil uil-map-marker"></i>
+
+                    <div>
+                        <strong>Ubicación</strong>
+
+                        <p>
+                            Centro Comercial Santa María, segundo piso,
+                            Chiquinquirá – Boyacá.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- DERECHOS RESERVADOS -->
+        <div class="footer-inferior">
+
+            <p>
+                © <span id="anioActual"></span> Fundación Santa Rosa.
+                Todos los derechos reservados.
+            </p>
+
+        </div>
+
+    </footer>
+
+    <script type="module" src="../js/firebase.js"></script>
+    <script type="module" src="../js/lista_podcast.js"></script>
+    <script type="module" src="../js/menu_ventanas.js"></script>
+
+</body>
+
+</html>

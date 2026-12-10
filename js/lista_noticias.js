@@ -167,6 +167,12 @@ function crearTarjetaNoticia(noticia) {
 
             </div>
 
+            <p class="lista-noticia-enunciado">
+
+                ${noticia.Enunciado || ""}
+
+            </p>
+
 
             <a
                 href="#"

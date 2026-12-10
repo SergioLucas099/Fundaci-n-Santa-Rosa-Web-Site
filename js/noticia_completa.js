@@ -216,6 +216,15 @@ function mostrarNoticia(noticia) {
 
 function mostrarImagenes(fotos) {
 
+    const seccionGaleria = document.getElementById("seccionGaleria");
+
+    if (!fotos || fotos.length === 0) {
+        seccionGaleria.style.display = "none";
+        return;
+    }
+
+    seccionGaleria.style.display = "block";
+
     const contenedor = document.getElementById(
         "imagenesNoticia"
     );
@@ -274,48 +283,199 @@ function mostrarImagenes(fotos) {
 }
 
 
+
 // =========================================
-// MOSTRAR VIDEO
+// MOSTRAR VIDEO (FIREBASE O YOUTUBE)
 // =========================================
 
 function mostrarVideo(video) {
 
-    const contenedor = document.getElementById(
-        "videoNoticia"
-    );
+    const contenedor = document.getElementById("videoNoticia");
 
+    const seccion = document.getElementById("seccionVideo");
 
-    if (!contenedor) {
+    if (!contenedor) return;
 
-        return;
-
-    }
-
-
-    // Limpiar contenedor
+    // Limpiar contenido anterior
     contenedor.innerHTML = "";
 
 
-    // Si no existe video
-    if (!video) {
+    // -------------------------------------
+    // VERIFICAR SI EXISTE VIDEO
+    // -------------------------------------
+
+    if (!video || !video.trim()) {
+
+        if (seccion) seccion.style.display = "none";
+
+        return;
+
+    }
+
+    if (seccion) seccion.style.display = "";
+
+
+    // -------------------------------------
+    // IDENTIFICAR SI ES UN VIDEO DE YOUTUBE
+    // -------------------------------------
+
+    function obtenerUrlYoutube(url) {
+
+        try {
+
+            const direccion = new URL(url);
+
+            const dominio = direccion.hostname.replace(/^www\./, "");
+
+            let idVideo = null;
+
+            // YouTube tradicional
+            if (
+                dominio === "youtube.com" ||
+                dominio === "m.youtube.com"
+            ) {
+
+                if (direccion.pathname === "/watch") {
+
+                    idVideo = direccion.searchParams.get("v");
+
+                } else {
+
+                    const coincidencia = direccion.pathname.match(
+                        /^\/(embed|shorts|live)\/([^/?]+)/
+                    );
+
+                    if (coincidencia) {
+
+                        idVideo = coincidencia[2];
+
+                    }
+
+                }
+
+            }
+
+            // Enlaces cortos de YouTube
+            else if (dominio === "youtu.be") {
+
+                idVideo = direccion.pathname.split("/")[1];
+
+            }
+
+            // YouTube sin cookies
+            else if (dominio === "youtube-nocookie.com") {
+
+                const coincidencia = direccion.pathname.match(
+                    /^\/embed\/([^/?]+)/
+                );
+
+                if (coincidencia) {
+
+                    idVideo = coincidencia[1];
+
+                }
+
+            }
+
+            // Validar identificador
+            if (idVideo && /^[a-zA-Z0-9_-]{11}$/.test(idVideo)) {
+
+                return `https://www.youtube-nocookie.com/embed/${idVideo}`;
+
+            }
+
+            return null;
+
+        } catch (error) {
+
+            return null;
+
+        }
+
+    }
+
+
+    const urlYoutube = obtenerUrlYoutube(video.trim());
+
+
+    // -------------------------------------
+    // SI ES YOUTUBE
+    // -------------------------------------
+
+    if (urlYoutube) {
+
+        const contenedorYoutube = document.createElement("div");
+
+        contenedorYoutube.classList.add("video-youtube-contenedor");
+
+
+        const iframe = document.createElement("iframe");
+
+        iframe.src = urlYoutube;
+
+        iframe.title = "Video de Fundación Santa Rosa";
+
+        iframe.allow =
+            "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+
+        iframe.allowFullscreen = true;
+
+        iframe.referrerPolicy = "strict-origin-when-cross-origin";
+
+        contenedorYoutube.appendChild(iframe);
+
+        contenedor.appendChild(contenedorYoutube);
 
         return;
 
     }
 
 
-    // Crear reproductor
-    const videoElement =
-        document.createElement("video");
+    // -------------------------------------
+    // SI ES FIREBASE STORAGE U OTRO VIDEO
+    // -------------------------------------
 
+    const videoElement = document.createElement("video");
 
-    videoElement.src = video;
+    videoElement.src = video.trim();
 
     videoElement.controls = true;
 
-    videoElement.classList.add(
-        "video-noticia"
-    );
+    videoElement.preload = "metadata";
+
+    videoElement.playsInline = true;
+
+    videoElement.classList.add("video-noticia");
+
+
+    // Detectar orientación y proporciones reales
+    videoElement.addEventListener("loadedmetadata", () => {
+
+        const ancho = videoElement.videoWidth;
+
+        const alto = videoElement.videoHeight;
+
+        if (ancho && alto) {
+
+            videoElement.style.aspectRatio = `${ancho} / ${alto}`;
+
+            console.log(
+                "Dimensiones del video:",
+                ancho,
+                "x",
+                alto
+            );
+
+        }
+
+    });
+
+
+    videoElement.addEventListener("error", () => {
+
+        console.error("No fue posible reproducir el video:", video.trim());
+
+    });
 
 
     contenedor.appendChild(videoElement);

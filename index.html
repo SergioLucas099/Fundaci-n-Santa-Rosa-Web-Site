@@ -60,7 +60,7 @@
                             aria-controls="listaNoticias">
 
                             <i class="uil uil-images"></i>
-                            Noticias
+                            Actualidad
                             <i class="uil uil-angle-down dropdown-arrow"></i>
 
                         </a>
@@ -71,12 +71,16 @@
                                 Lista de Noticias
                             </a>
 
-                            <a href="ventanas/contenido_audiovisual.html">
+                            <a href="ventanas/lista_audiovisual.html">
                                 Contenido Audiovisual
                             </a>
 
-                            <a href="ventanas/magazin.html">
+                            <a href="ventanas/lista_magazin.html">
                                 Magazín Santa Rosa al Aire
+                            </a>
+
+                            <a href="ventanas/lista_podcast.html">
+                                Podcast
                             </a>
 
                         </div>
@@ -104,6 +108,11 @@
                     <a href="#lineas_estrategicas">
                         <i class="uil uil-document-layout-left"></i>
                         Líneas Estratégicas
+                    </a>
+
+                    <a href="#opinion">
+                        <i class="uil uil-comment-alt-edit"></i>
+                        Opinión
                     </a>
 
                     <!-- REDES SOCIALES -->
@@ -240,9 +249,7 @@
                 <h2>Esmeraldas Santa Rosa</h2>
 
                 <p id="textoEsmeraldasFirebase">
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                    Integer posuere erat a ante. Sed dignissim, sapien vitae
-                    tincidunt tincidunt, neque lorem facilisis justo.
+
                 </p>
 
                 <p> Conoce más en: <a href="https://esmeraldassantarosa.com" target="_blank" rel="noopener noreferrer"
@@ -259,6 +266,16 @@
 
     <section class="estadisticas">
 
+        <!-- ENCABEZADO -->
+        <div class="estadisticas-encabezado">
+
+            <h2>Nuestro Impacto</h2>
+
+            <span class="linea-verde"></span>
+
+        </div>
+
+
         <!-- Visitas -->
         <div class="estadistica-item">
 
@@ -273,6 +290,7 @@
             </p>
 
         </div>
+
 
         <!-- Beneficiarios -->
         <div class="estadistica-item">
@@ -608,115 +626,214 @@
 
     </section>
 
+
     <section class="noticias" id="noticias">
 
         <div class="noticias-encabezado">
 
-            <h2>Noticias</h2>
+            <h2>Actualidad</h2>
 
             <span class="linea-verde"></span>
 
+            <p class="actualidad-descripcion">
+                Conoce las historias, iniciativas y experiencias que reflejan
+                nuestro trabajo junto a las comunidades de Maripí y el occidente
+                de Boyacá. Un espacio para compartir los avances de nuestros
+                proyectos y las historias de quienes construyen el desarrollo
+                de nuestro territorio.
+            </p>
+
         </div>
 
+        <!-- MENÚ DE ACTUALIDAD -->
+        <div class="actualidad-menu" id="actualidadMenu">
 
-        <!-- Noticias cargadas desde Firebase -->
+            <button class="actualidad-tab activo" data-seccion="Noticias" data-lista="lista_noticias.html">
+                Noticias
+            </button>
+
+            <button class="actualidad-tab" data-seccion="AudioVisual" data-lista="lista_audiovisual.html">
+                Contenido audiovisual
+            </button>
+
+            <button class="actualidad-tab" data-seccion="Magazin" data-lista="lista_magazin.html">
+                Magazín Santa Rosa al Aire
+            </button>
+
+            <button class="actualidad-tab" data-seccion="Podcast" data-lista="lista_podcast.html">
+                Podcast
+            </button>
+
+        </div>
+
+        <!-- CONTENEDOR DE PUBLICACIONES -->
         <div class="noticias-contenedor" id="noticiasFirebase">
 
-            <!-- Las noticias se insertarán aquí mediante JavaScript -->
+            <!-- Contenido cargado desde Firebase -->
 
         </div>
 
-
-        <!-- Ver todas las noticias -->
+        <!-- VER TODO EL CONTENIDO -->
         <div class="noticias-todas">
 
             <a href="ventanas/lista_noticias.html" id="btnTodasNoticias">
+
                 Ver todas las noticias
+
                 <span>→</span>
+
             </a>
 
         </div>
 
     </section>
 
+    <!-- SECCIÓN OPINIÓN -->
+    <section class="opinion" id="opinion">
+
+        <div class="opinion-encabezado">
+            <h2>Opinión</h2>
+            <span class="linea-verde"></span>
+        </div>
+
+        <div class="opinion-contenido">
+
+            <div class="opinion-introduccion">
+                <h3>Conversemos</h3>
+
+                <p>
+                    Tu voz también construye territorio. Este es un espacio para compartir tus inquietudes,
+                    opiniones, propuestas y mensajes. En la Fundación Santa Rosa creemos que el diálogo
+                    nos permite fortalecer los lazos con las comunidades y seguir construyendo oportunidades
+                    para nuestra región.
+                </p>
+            </div>
+
+            <div class="opinion-formulario-contenedor">
+                <h3>Escríbenos</h3>
+
+                <p class="opinion-descripcion">
+                    Completa el siguiente formulario y nos pondremos en contacto contigo.
+                </p>
+
+                <form id="formOpinion" class="opinion-formulario">
+
+                    <div class="opinion-campo">
+                        <label for="nombreCompleto">Nombre completo</label>
+                        <input type="text" id="nombreCompleto" name="nombreCompleto" placeholder="Escribe tu nombre"
+                            autocomplete="name" maxlength="120" required>
+                    </div>
+
+                    <div class="opinion-campo">
+                        <label for="correoElectronico">Correo electrónico</label>
+                        <input type="email" id="correoElectronico" name="correoElectronico"
+                            placeholder="nombre@correo.com" autocomplete="email" maxlength="160" required>
+                    </div>
+
+                    <div class="opinion-campo">
+                        <label for="telefonoContacto">Teléfono de contacto</label>
+                        <input type="tel" id="telefonoContacto" name="telefonoContacto"
+                            placeholder="Tu número de contacto" autocomplete="tel" maxlength="30" required>
+                    </div>
+
+                    <div class="opinion-campo">
+                        <label for="asuntoOpinion">¿Sobre qué deseas escribirnos?</label>
+                        <select id="asuntoOpinion" name="asuntoOpinion" required>
+                            <option value="" disabled selected>Selecciona una opción</option>
+                            <option value="Información general">Información general</option>
+                            <option value="Programas y proyectos sociales">Programas y proyectos sociales</option>
+                            <option value="Educación y becas">Educación y becas</option>
+                            <option value="Desarrollo productivo">Desarrollo productivo</option>
+                            <option value="Cultura y actividades comunitarias">Cultura y actividades comunitarias
+                            </option>
+                            <option value="Alianzas y cooperación">Alianzas y cooperación</option>
+                            <option value="Opiniones y sugerencias">Opiniones y sugerencias</option>
+                            <option value="Otros asuntos">Otros asuntos</option>
+                        </select>
+                    </div>
+
+                    <div class="opinion-campo opinion-campo-mensaje">
+                        <label for="mensajeOpinion">Tu mensaje</label>
+                        <textarea id="mensajeOpinion" name="mensajeOpinion" rows="6" maxlength="5000"
+                            placeholder="Cuéntanos cómo podemos ayudarte." required></textarea>
+                    </div>
+
+                    <div class="opinion-autorizacion">
+                        <input type="checkbox" id="autorizacionDatos" name="autorizacionDatos" required>
+                        <label for="autorizacionDatos">
+                            Autorizo el tratamiento de mis datos personales conforme a la política de
+                            tratamiento de datos personales.
+                        </label>
+                    </div>
+
+
+                    <button type="submit" id="btnEnviarOpinion" class="opinion-boton">
+                        Enviar Mensaje
+                    </button>
+
+                    <p id="estadoOpinion" class="opinion-estado" role="status" aria-live="polite"></p>
+
+                    <!-- MENSAJE DE ENVÍO EXITOSO -->
+                    <div id="opinionExito" class="opinion-exito" role="status" aria-live="polite" hidden>
+
+                        <button type="button" id="cerrarOpinionExito" class="opinion-exito-cerrar"
+                            aria-label="Cerrar mensaje">
+                            &times;
+                        </button>
+
+                        <span class="opinion-exito-icono">
+                            <i class="uil uil-check-circle"></i>
+                        </span>
+
+                        <h3>¡Gracias por escribirnos!</h3>
+
+                        <p>
+                            Tu mensaje ha sido recibido. Agradecemos tu interés en la Fundación Santa Rosa.
+                            Nos pondremos en contacto contigo a través de los datos que nos has proporcionado.
+                        </p>
+
+                    </div>
+                </form>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
 
     <footer class="footer">
 
         <div class="footer-contenido">
 
+            <!-- IDENTIDAD INSTITUCIONAL -->
             <div class="footer-columna footer-identidad">
 
                 <img src="images/logo.png" alt="Fundación Santa Rosa" class="footer-logo">
 
-                <p>
-                    Fundación Santa Rosa, comprometida con el
-                    desarrollo social, educativo y comunitario
-                    de las comunidades de nuestro territorio.
-                </p>
-
-            </div>
-
-            <div class="footer-columna">
-
-                <h3>Trabajamos por</h3>
-
-                <ul>
-
-                    <li>
-                        <a href="ventanas/educacion_cultura.html">
-                            Educación y Cultura
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="ventanas/desarrollo_economico_local.html">
-                            Desarrollo Productivo
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="ventanas/gobernanza_paz.html">
-                            Gobernanza y Paz
-                        </a>
-                    </li>
-
-                </ul>
-
             </div>
 
 
+            <!-- INFORMACIÓN DE CONTACTO -->
             <div class="footer-columna footer-contacto">
 
                 <h3>Contáctanos</h3>
 
-                <p>
-                    <strong>Ubicación</strong><br>
-                    Centro Comercial Santa Maria Segundo Piso, Chiquinquirá - Boyacá
-                </p>
+                <div class="footer-contacto-item">
 
-                <p>
-                    <strong>Correo</strong><br>
+                    <i class="uil uil-map-marker"></i>
 
-                    <a href="mailto:contacto@fundacionsantarosa.com">
-                        contacto@fundacionsantarosa.com
-                    </a>
-                </p>
+                    <div>
+                        <strong>Ubicación</strong>
 
-
-
-                <div class="footer-redes">
-
-                    <a href="#" aria-label="Facebook">
-                        f
-                    </a>
-
-                    <a href="#" aria-label="Instagram">
-                        ig
-                    </a>
-
-                    <a href="#" aria-label="WhatsApp">
-                        wa
-                    </a>
+                        <p>
+                            Centro Comercial Santa María, segundo piso,
+                            Chiquinquirá – Boyacá.
+                        </p>
+                    </div>
 
                 </div>
 
@@ -724,21 +841,18 @@
 
         </div>
 
+
+        <!-- DERECHOS RESERVADOS -->
         <div class="footer-inferior">
 
             <p>
-                © 2026 Fundación Santa Rosa.
+                © <span id="anioActual"></span> Fundación Santa Rosa.
                 Todos los derechos reservados.
-            </p>
-
-            <p>
-                Esmeraldas Santa Rosa
             </p>
 
         </div>
 
     </footer>
-    ```
 
 
     <script src="js/main.js"></script>
@@ -773,6 +887,7 @@
     <script type="module" src="js/galeria.js"></script>
     <script type="module" src="js/estadisticas.js"></script>
     <script type="module" src="js/patrocinadores.js"></script>
+    <script type="module" src="js/opinion.js"></script>
 
 </body>
 

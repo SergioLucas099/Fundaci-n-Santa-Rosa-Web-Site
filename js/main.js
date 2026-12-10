@@ -818,3 +818,10 @@ window.addEventListener("resize", () => {
         documentosToggle.setAttribute("aria-expanded", "false");
     }
 });
+
+// Actualizar automáticamente el año del footer
+const anioActual = document.getElementById("anioActual");
+
+if (anioActual) {
+    anioActual.textContent = new Date().getFullYear();
+}

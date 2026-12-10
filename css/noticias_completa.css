@@ -759,3 +759,174 @@
     height: auto;
     border-radius: 15px;
 }
+
+
+/* ==========================================
+   SECCIÓN DE VIDEO
+========================================== */
+
+.noticia-video {
+
+    width: 100%;
+
+    margin: 45px auto;
+
+    text-align: center;
+
+}
+
+
+/* TÍTULO VIDEO */
+
+.noticia-video h2 {
+
+    margin-bottom: 25px;
+
+}
+
+
+/* CONTENEDOR GENERAL */
+
+#videoNoticia {
+
+    width: 100%;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 0 15px;
+
+}
+
+
+/* ==========================================
+   VIDEOS FIREBASE STORAGE
+========================================== */
+
+#videoNoticia .video-noticia {
+
+    display: block;
+
+    width: 100%;
+
+    max-width: 800px;
+
+    max-height: 70vh;
+
+    height: auto;
+
+    margin: 0 auto;
+
+    object-fit: contain;
+
+    background: #000;
+
+    border-radius: 12px;
+
+}
+
+
+/* ==========================================
+   VIDEOS YOUTUBE
+========================================== */
+
+#videoNoticia .video-youtube-contenedor {
+
+    width: 100%;
+
+    max-width: 800px;
+
+    aspect-ratio: 16 / 9;
+
+    margin: 0 auto;
+
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: 12px;
+
+    background: #000;
+
+}
+
+
+#videoNoticia .video-youtube-contenedor iframe {
+
+    position: absolute;
+
+    top: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    border: none;
+
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 768px) {
+
+    .noticia-video {
+
+        margin: 30px auto;
+
+    }
+
+    #videoNoticia {
+
+        padding: 0 10px;
+
+    }
+
+    #videoNoticia .video-noticia {
+
+        max-height: 65vh;
+
+        border-radius: 8px;
+
+    }
+
+    #videoNoticia .video-youtube-contenedor {
+
+        border-radius: 8px;
+
+    }
+
+}
+
+.noticia-imagenes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.noticia-imagenes img {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+@media (max-width: 600px) {
+    .noticia-imagenes img {
+        max-width: 220px;
+        height: 160px;
+    }
+}

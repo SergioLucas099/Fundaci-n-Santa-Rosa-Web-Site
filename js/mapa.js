@@ -58,9 +58,9 @@ function crearMapa() {
 
     const ubicacionInicial = {
 
-        lat: 5.6182733,
+        lat: 5.23,
 
-        lng: -73.8167476
+        lng: -74.15
 
     };
 
