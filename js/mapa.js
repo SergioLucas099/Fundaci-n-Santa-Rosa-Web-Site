@@ -9,6 +9,7 @@ import {
 
 
 let mapa;
+let ventanaInfo;
 
 
 /* =========================================
@@ -70,22 +71,15 @@ function crearMapa() {
             contenedor,
             {
 
-                center:
-                    ubicacionInicial,
-
+                center: ubicacionInicial,
                 zoom: 9,
-
-                mapTypeControl:
-                    false,
-
-                streetViewControl:
-                    false,
-
-                fullscreenControl:
-                    true
-
+                mapTypeControl: false,
+                streetViewControl: false,
+                fullscreenControl: true
             }
         );
+
+    ventanaInfo = new google.maps.InfoWindow();
 
 
     console.log(
@@ -244,22 +238,43 @@ async function cargarSedes() {
                     });
 
 
+
                 marcador.addListener(
                     "click",
                     () => {
 
-                        ventana.open({
+                        // Actualizar el contenido de la ventana
+                        ventanaInfo.setContent(`
 
-                            anchor:
-                                marcador,
+            <div class="info-sede">
 
-                            map:
-                                mapa
+                <img
+                    src="${datos.urlImagenMapa || "images/logo.png"}"
+                    alt="${datos.NombreSitio || municipio}"
+                    class="info-sede-imagen"
+                >
 
+                <div class="info-sede-contenido">
+
+                    <h3>
+                        ${datos.NombreSitio || municipio}
+                    </h3>
+
+                </div>
+
+            </div>
+
+        `);
+
+                        // Abrir la ventana en el marcador seleccionado
+                        ventanaInfo.open({
+                            anchor: marcador,
+                            map: mapa
                         });
 
                     }
                 );
+
 
             }
         );
